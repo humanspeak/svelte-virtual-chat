@@ -127,3 +127,11 @@ Throttle announcements during token streaming — announce when a message comple
 ```
 
 `End` already does this from the keyboard when the viewport is focused; the button covers everyone else.
+
+## See also
+
+- [Scroll Behavior Guide](/docs/guides/scroll-behavior) — follow-bottom thresholds, scroll-away state, and unread badges
+- [Props Reference](/docs/api/props) — `viewportLabel`, `onFollowBottomChange`, and `followBottomThresholdPx`
+- [Imperative API](/docs/api/imperative) — `scrollToBottom()` and `scrollToMessage()`
+- [Basic Chat Example](/examples/basic-chat) — test keyboard scrolling and follow-bottom behavior live
+- [Building a Chatbot UI in Svelte 5 (Blog)](/blog/building-a-chatbot-ui-in-svelte) — complete accessible chatbot architecture

@@ -30,7 +30,7 @@
             tag: 'SNIPPETS',
             title: { prefix: 'header & ', accent: 'footer', end: '.' },
             description:
-                'Persistent header and footer snippets render above and below all messages without injecting fake chat rows.',
+                'Persistent header and footer snippets render above and below all messages without injecting fake chat rows. See the [snippet props reference](/docs/api/props) for `header` and `footer` behavior.',
             snippet: headerFooterSection,
             codeSnippet: headerFooterCode,
             notes: headerFooterNotes,

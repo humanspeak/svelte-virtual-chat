@@ -22,4 +22,12 @@
     }
 </script>
 
-<BlogIndexV2 {posts} />
+<BlogIndexV2
+    {posts}
+    footerCta={{
+        prefix: 'read the ',
+        accent: 'docs',
+        href: '/docs/getting-started',
+        hint: 'getting started, props, streaming'
+    }}
+/>

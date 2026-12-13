@@ -73,3 +73,6 @@ No explicit generic annotation is needed — the type flows from your `messages`
 - [Props Reference](/docs/api/props) — complete props table
 - [Imperative API](/docs/api/imperative) — exported methods
 - [Getting Started](/docs/getting-started) — installation and setup
+- [Scroll Behavior Guide](/docs/guides/scroll-behavior) — follow-bottom, scroll-away, and bottom gravity
+- [Accessibility Guide](/docs/guides/accessibility) — keyboard navigation, landmarks, and reduced motion
+- [Compare Alternatives](/compare) — head-to-head comparisons with generic virtualizers

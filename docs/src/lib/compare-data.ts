@@ -128,6 +128,22 @@ export const competitors: Competitor[] = [
     }
 ]
 
+/**
+ * The example each comparison links to from its masthead, with a
+ * descriptive anchor instead of a generic "examples" link: the example that
+ * best shows where we differ from that competitor.
+ */
+export const exampleLinks: Record<string, { href: string; label: string }> = {
+    'svelte-tiny-virtual-list': {
+        href: '/examples/history-loading',
+        label: 'history loading example'
+    },
+    'tanstack-svelte-virtual': {
+        href: '/examples/streaming',
+        label: 'llm streaming example'
+    }
+}
+
 export function getCompetitor(slug: string): Competitor | undefined {
     return competitors.find((competitor) => competitor.slug === slug)
 }

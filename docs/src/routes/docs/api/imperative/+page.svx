@@ -95,3 +95,11 @@ console.log(info.isFollowingBottom) // true
 | `isFollowingBottom` | `boolean` | Whether viewport is pinned to bottom |
 | `averageHeight` | `number` | Average measured message height (px) |
 | `heightCacheVersion` | `number` | Monotonic counter of height-cache mutations (each measurement, removal, or clear adds 1) |
+
+## See also
+
+- [Props Reference](/docs/api/props) — `getMessageId`, `onFollowBottomChange`, and `onDebugInfo`
+- [SvelteVirtualChat Component](/docs/api/svelte-virtual-chat) — component architecture and TypeScript generics
+- [Scroll Behavior Guide](/docs/guides/scroll-behavior) — pairing `scrollToBottom()` with `onFollowBottomChange` for jump-to-newest buttons
+- [Accessibility Guide](/docs/guides/accessibility) — how programmatic scrolling respects follow-bottom and reduced motion
+- [Basic Chat Example](/examples/basic-chat) — interactive demo with live debug stats and scroll-to-bottom controls

@@ -1,4 +1,4 @@
-import type { Breadcrumb, NavSection } from '@humanspeak/docs-kit'
+import type { Breadcrumb, NavSection, PagerItem } from '@humanspeak/docs-kit'
 import {
     Accessibility,
     BookOpen,
@@ -14,7 +14,7 @@ import {
 } from '@lucide/svelte'
 
 export const headerNav: { label: string; href: string }[] = [
-    { label: 'docs', href: '/docs' },
+    { label: 'docs', href: '/docs/getting-started' },
     { label: 'examples', href: '/examples' },
     { label: 'compare', href: '/compare' },
     { label: 'blog', href: '/blog' }
@@ -106,3 +106,10 @@ export const docsSections: NavSection[] = [
         ]
     }
 ]
+
+// Prev/next reading order for PagerV2 on /docs/** — the doc chapters only,
+// so the pager never routes readers out to /examples.
+export const docsPagerItems: PagerItem[] = docsSections
+    .flatMap((section) => section.items)
+    .filter((item) => item.href.startsWith('/docs'))
+    .map((item) => ({ href: item.href, label: `${item.title}.` }))

@@ -84,6 +84,13 @@ Without a height constraint, the viewport expands to fit all content and virtual
 ## What's Next
 
 - [Props Reference](/docs/api/props) — all available props and their defaults
-- [Imperative API](/docs/api/imperative) — scrollToBottom, scrollToMessage, getDebugInfo
-- [LLM Streaming Guide](/docs/guides/llm-streaming) — pair with @humanspeak/svelte-markdown
-- [Interactive Examples](/examples) — try it live
+- [Imperative API](/docs/api/imperative) — `scrollToBottom`, `scrollToMessage`, `isAtBottom`, and `getDebugInfo`
+- [LLM Streaming Guide](/docs/guides/llm-streaming) — stream responses with live markdown rendering
+- [History Loading Guide](/docs/guides/history-loading) — prepend older messages without jumping the viewport
+- [Scroll Behavior Guide](/docs/guides/scroll-behavior) — follow-bottom, scroll-away detection, and bottom gravity
+- [Accessibility Guide](/docs/guides/accessibility) — keyboard scrolling, labeled landmarks, and reduced motion
+- [Building a Chatbot UI in Svelte 5 (Blog)](/blog/building-a-chatbot-ui-in-svelte) — end-to-end Svelte 5 chatbot walkthrough
+- [Interactive Examples](/examples) — try [basic chat](/examples/basic-chat), [streaming](/examples/streaming), and [history loading](/examples/history-loading) live
+- [Compare Alternatives](/compare) — see how Svelte Virtual Chat compares with [TanStack Virtual](/compare/tanstack-svelte-virtual) and [svelte-tiny-virtual-list](/compare/svelte-tiny-virtual-list)
+
+> Building a general-purpose feed, log viewer, or horizontal list instead of a bottom-anchored chat? Use [@humanspeak/svelte-virtual-list](https://virtuallist.svelte.page) for top-down virtualization, infinite scroll, and horizontal orientation.
