@@ -39,9 +39,7 @@
             "note": "The original Svelte virtual list; largely dormant/Svelte-3 era — watch for any revival"
         }
     ],
-    "compare_data_paths": [
-        "docs/src/lib/compare-data.ts"
-    ],
+    "compare_data_paths": ["docs/src/lib/compare-data.ts"],
     "_compare_data_paths_comment": "Single source of truth behind /compare and /compare/[slug]. Enables automated Tier 1 freshness checks (svelte_peer vs stated framework support, hardcoded download figures, active/dormant framing, dead links) plus Tier 2 release-note review when a competitor's latest_version moves.",
     "page_validation": {
         "download_tolerance": 0.3,
