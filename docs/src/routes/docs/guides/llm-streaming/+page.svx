@@ -31,7 +31,7 @@ SvelteVirtualChat handles streaming natively. As a message grows token by token,
 
 ## With @humanspeak/svelte-markdown
 
-Pair with [@humanspeak/svelte-markdown](https://www.npmjs.com/package/@humanspeak/svelte-markdown) for rich markdown rendering during streaming:
+Pair with [@humanspeak/svelte-markdown](https://markdown.svelte.page) for rich markdown rendering during streaming:
 
 ```svelte
 <script lang="ts">
@@ -144,3 +144,11 @@ async function streamResponse(messageId: string) {
 - When following bottom, the viewport re-snaps after each batch
 - When scrolled away, height changes do not affect scroll position
 - No debouncing or throttling needed from your code
+
+## See also
+
+- [LLM Streaming Example](/examples/streaming) — interactive token-streaming demo with live metrics
+- [Building a Chatbot UI in Svelte 5 (Blog)](/blog/building-a-chatbot-ui-in-svelte) — complete walkthrough combining `SvelteVirtualChat` and `@humanspeak/svelte-markdown`
+- [Scroll Behavior Guide](/docs/guides/scroll-behavior) — tuning `followBottomThresholdPx` and unread indicators during streaming
+- [History Loading Guide](/docs/guides/history-loading) — loading older conversation turns without losing scroll position
+- [Compare vs TanStack Virtual](/compare/tanstack-svelte-virtual) — how same-frame streaming correction differs from generic virtualizers

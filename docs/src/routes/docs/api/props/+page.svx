@@ -57,7 +57,7 @@ Svelte 5 snippet that renders a single message. Receives the message object and 
 
 - **Type:** `Snippet`
 
-Optional snippet rendered at the top of the scrollable content, above all messages. Always in the DOM (never virtualized). Scrolls with content — not sticky or fixed. Use for "load more" buttons, date separators, or channel banners.
+Optional snippet rendered at the top of the scrollable content, above all messages. Always in the DOM (never virtualized). Scrolls with content — not sticky or fixed. Use for "load more" buttons, date separators, or channel banners. See the [header & footer example](/examples/header-footer).
 
 ```svelte
 {#snippet header()}
@@ -97,7 +97,7 @@ Height estimate in pixels for messages not yet measured by ResizeObserver. Affec
 - **Type:** `number`
 - **Default:** `48`
 
-Distance in pixels from the bottom at which the viewport is considered "at bottom" for follow-bottom behavior. Increase this if follow-bottom is too sensitive.
+Distance in pixels from the bottom at which the viewport is considered "at bottom" for follow-bottom behavior. Increase this if follow-bottom is too sensitive. See the [Scroll Behavior guide](/docs/guides/scroll-behavior).
 
 ### `overscan`
 
@@ -110,13 +110,13 @@ Number of extra messages to render above and below the visible viewport. Higher 
 
 - **Type:** `() => void | Promise<void>`
 
-Called when the user scrolls near the top of the chat. Use this to load older messages. The component calls this once when `scrollTop` is within half a viewport height of the top.
+Called when the user scrolls near the top of the chat. Use this to load older messages. The component calls this once when `scrollTop` is within half a viewport height of the top. See the [History Loading guide](/docs/guides/history-loading) and [history loading example](/examples/history-loading).
 
 ### `onFollowBottomChange`
 
 - **Type:** `(isFollowing: boolean) => void`
 
-Called when the follow-bottom state transitions. Use this to show a "new messages" indicator when the user scrolls away.
+Called when the follow-bottom state transitions. Use this to show a "new messages" indicator when the user scrolls away. See [Detecting State Changes](/docs/guides/scroll-behavior) for an unread-badge recipe.
 
 ### `onDebugInfo`
 
@@ -143,10 +143,18 @@ CSS class for the scrollable viewport element. Typically set to `"h-full"`.
 - **Type:** `string`
 - **Default:** `'Chat messages'`
 
-Accessible label for the scrollable viewport region. Set this when a page has more than one chat or needs a more specific region name.
+Accessible label for the scrollable viewport region. Set this when a page has more than one chat or needs a more specific region name. See the [Accessibility guide](/docs/guides/accessibility) for keyboard navigation and live-region patterns.
 
 ### `testId`
 
 - **Type:** `string`
 
 Base test ID for `data-testid` attributes. When set, each internal element gets a testid (e.g., `chat-viewport`, `chat-container`, `chat-item-0`).
+
+## See also
+
+- [SvelteVirtualChat Component](/docs/api/svelte-virtual-chat) — component overview and generic type inference
+- [Imperative API](/docs/api/imperative) — `scrollToBottom`, `scrollToMessage`, `isAtBottom`, and `getDebugInfo`
+- [LLM Streaming Guide](/docs/guides/llm-streaming) — streaming token updates with stable scroll
+- [Header & Footer Example](/examples/header-footer) — live demo of persistent `header` and `footer` snippets
+- [Compare Alternatives](/compare) — see how these chat-specific props compare with generic virtual lists

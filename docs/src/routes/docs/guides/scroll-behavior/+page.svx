@@ -97,3 +97,12 @@ chat.scrollToBottom({ smooth: true })
 ```
 
 After returning, `isFollowingBottom` becomes `true` again and new messages will auto-scroll.
+
+## See also
+
+- [Basic Chat Example](/examples/basic-chat) — test follow-bottom and scroll-away transitions live
+- [Imperative API](/docs/api/imperative) — `scrollToBottom()`, `scrollToMessage()`, and `isAtBottom()`
+- [Props Reference](/docs/api/props) — `followBottomThresholdPx` and `onFollowBottomChange`
+- [Accessibility Guide](/docs/guides/accessibility) — keyboard scroll keys, `Home`/`End` follow semantics, and reduced motion
+- [LLM Streaming Guide](/docs/guides/llm-streaming) — how follow-bottom handles growing streaming messages
+- [Compare Alternatives](/compare) — compare built-in chat scroll behavior against generic virtualizers

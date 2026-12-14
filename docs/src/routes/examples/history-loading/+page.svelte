@@ -30,7 +30,7 @@
             tag: 'HISTORY',
             title: { prefix: 'history ', accent: 'loading', end: '.' },
             description:
-                'Scroll up to trigger older message loading while the viewport preserves its visible anchor as messages are prepended above.',
+                'Scroll up to trigger older message loading while the viewport preserves its visible anchor as messages are prepended above. Read the [history loading guide](/docs/guides/history-loading) for `onNeedHistory` and cursor pagination.',
             snippet: historyLoadingSection,
             codeSnippet: historyLoadingCode,
             notes: historyLoadingNotes,

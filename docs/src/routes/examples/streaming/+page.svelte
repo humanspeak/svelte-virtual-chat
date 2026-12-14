@@ -30,7 +30,7 @@
             tag: 'STREAMING',
             title: { prefix: 'llm ', accent: 'streaming', end: '.' },
             description:
-                'Simulated token-by-token streaming with markdown rendering and a virtualized viewport that stays pinned as message content grows.',
+                'Simulated token-by-token streaming with markdown rendering and a virtualized viewport that stays pinned as message content grows. Read the [LLM streaming guide](/docs/guides/llm-streaming) for server and client wiring.',
             snippet: streamingSection,
             codeSnippet: streamingCode,
             notes: streamingNotes,

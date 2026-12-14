@@ -30,7 +30,7 @@
             tag: 'CHAT',
             title: { prefix: 'basic ', accent: 'chat', end: '.' },
             description:
-                'Send and receive messages with follow-bottom behavior, scroll-away detection, bulk loading, and live virtualization stats.',
+                'Send and receive messages with follow-bottom behavior, scroll-away detection, bulk loading, and live virtualization stats. Read the [getting started guide](/docs/getting-started) and [scroll behavior guide](/docs/guides/scroll-behavior) for configuration details.',
             snippet: basicChatSection,
             codeSnippet: basicChatCode,
             notes: basicChatNotes,

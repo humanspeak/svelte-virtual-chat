@@ -389,7 +389,7 @@
                 <div class="cta-row">
                     <a class="pri" href="/docs/getting-started">get started ↗</a>
                     <a href="/docs/api/svelte-virtual-chat">api reference</a>
-                    <a href="/examples">examples</a>
+                    <a href="/examples">live chat examples</a>
                     <MotionButton
                         class="inst"
                         type="button"

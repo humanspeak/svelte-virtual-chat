@@ -85,4 +85,12 @@ import {
 - **Guard concurrency** — always check `isLoading` before fetching
 - **Track `hasMore`** — stop calling the API when history is exhausted
 - **Batch size** — load 20-50 messages per request for a good balance
-- **Loading indicator** — show a spinner above the messages while loading
+- **Loading indicator** — show a spinner above the messages while loading (for example inside the [`header` snippet](/docs/api/props))
+
+## See also
+
+- [History Loading Example](/examples/history-loading) — interactive demo of anchored history prepends
+- [Scroll Behavior Guide](/docs/guides/scroll-behavior) — how scroll-away state keeps history loading from jumping to bottom
+- [Props Reference](/docs/api/props) — `onNeedHistory`, `getMessageId`, and `header` snippet details
+- [Building a Chatbot UI in Svelte 5 (Blog)](/blog/building-a-chatbot-ui-in-svelte) — full chatbot pattern with history loading and streaming
+- [Compare vs svelte-tiny-virtual-list](/compare/svelte-tiny-virtual-list) — why anchored prepends and message identity matter for chat timelines

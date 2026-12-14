@@ -1,17 +1,14 @@
 {
     "project": "@humanspeak/svelte-virtual-chat",
     "category": "Svelte 5 virtual chat viewport — windowed message list purpose-built for LLM/support chat: follow-bottom, streaming-stable, history-prepend with anchor preservation",
-
     "self_npm": "@humanspeak/svelte-virtual-chat",
     "self_repo": "humanspeak/svelte-virtual-chat",
-
     "ahrefs_project_id": 9694468,
     "github_handle": "jaysin586",
     "repo_triage": {
         "enabled": true,
         "_comment": "Public repo — GITHUB_TOKEN raises rate limits; public-read fallback works without it. Surfaces open PRs/issues NOT opened by github_handle, and threads awaiting your reply since the previous last_run."
     },
-
     "self_features": [
         "Virtualized message viewport (renders only visible messages) for long chat histories",
         "Follow-bottom that survives streaming — stays pinned while tokens arrive, releases on user scroll-up",
@@ -19,12 +16,10 @@
         "Streaming-stable measurement for variable-height, growing messages",
         "Svelte 5 runes; purpose-built for LLM conversations, support chat, any message-based UI"
     ],
-
     "non_goals": [
         "A general-purpose table/grid virtualizer — this is message-shaped (sibling @humanspeak/svelte-virtual-list covers generic lists)",
         "A chat UI kit / bubbles / markdown rendering — it's the viewport, not the message components"
     ],
-
     "competitors": [
         {
             "npm": "svelte-tiny-virtual-list",
@@ -37,7 +32,6 @@
             "note": "Framework-spanning headless virtualizer with a Svelte adapter; powerful but you build the chat behaviors yourself"
         }
     ],
-
     "watchlist": [
         {
             "npm": "svelte-virtual-list",
@@ -45,22 +39,94 @@
             "note": "The original Svelte virtual list; largely dormant/Svelte-3 era — watch for any revival"
         }
     ],
-
     "compare_data_paths": ["docs/src/lib/compare-data.ts"],
     "_compare_data_paths_comment": "Single source of truth behind /compare and /compare/[slug]. Enables automated Tier 1 freshness checks (svelte_peer vs stated framework support, hardcoded download figures, active/dormant framing, dead links) plus Tier 2 release-note review when a competitor's latest_version moves.",
     "page_validation": {
         "download_tolerance": 0.3,
         "_comment": "Flag a hardcoded weekly-download figure on a page when it drifts more than this fraction from live data (0.30 = 30%). compare-data.ts currently states no download figures, so this is a guard against future edits."
     },
-
     "seo": {
         "enabled": true,
         "docs_domain": "virtualchat.svelte.page",
         "gsc_dir": ".competitive-intel/gsc",
         "gsc_staleness_days": 14,
-        "_comment": "8 keywords in the Ahrefs rank tracker (project 9694468), 6 ranked as of 2026-08-31. Target terms: 'svelte chat', 'svelte chat component', 'svelte chat ui', 'svelte chatbot', 'svelte llm chat', 'chat svelte', 'virtualized chat', 'virtualchat'. /compare and /blog are live — validated via compare_data_paths."
+        "_comment": "8 keywords in the Ahrefs rank tracker (project 9694468), 6 ranked as of 2026-08-31. Target terms: 'svelte chat', 'svelte chat component', 'svelte chat ui', 'svelte chatbot', 'svelte llm chat', 'chat svelte', 'virtualized chat', 'virtualchat'. /compare and /blog are live — validated via compare_data_paths.",
+        "tracked_keywords": [
+            {
+                "keyword": "svelte chatbot",
+                "volume": 40,
+                "kd": 2,
+                "position": 19,
+                "url": "https://virtualchat.svelte.page/blog",
+                "location": "United States",
+                "language": "en"
+            },
+            {
+                "keyword": "svelte chat",
+                "volume": 30,
+                "kd": 0,
+                "position": null,
+                "url": null,
+                "location": "United States",
+                "language": "en"
+            },
+            {
+                "keyword": "svelte chat component",
+                "volume": 20,
+                "kd": 1,
+                "position": 11,
+                "url": "https://virtualchat.svelte.page/",
+                "location": "United States",
+                "language": "en"
+            },
+            {
+                "keyword": "svelte chat ui",
+                "volume": 20,
+                "kd": 3,
+                "position": 15,
+                "url": "https://virtualchat.svelte.page/blog",
+                "location": "United States",
+                "language": "en"
+            },
+            {
+                "keyword": "chat svelte",
+                "volume": 0,
+                "kd": 1,
+                "position": 12,
+                "url": "https://virtualchat.svelte.page/",
+                "location": "United States",
+                "language": "en"
+            },
+            {
+                "keyword": "svelte llm chat",
+                "volume": 0,
+                "kd": 4,
+                "position": 8,
+                "url": "https://virtualchat.svelte.page/",
+                "location": "United States",
+                "language": "en"
+            },
+            {
+                "keyword": "virtualchat",
+                "volume": 0,
+                "kd": 62,
+                "position": null,
+                "url": null,
+                "location": "United States",
+                "language": "en"
+            },
+            {
+                "keyword": "virtualized chat",
+                "volume": 0,
+                "kd": 1,
+                "position": 21,
+                "url": "https://virtualchat.svelte.page/",
+                "location": "United States",
+                "language": "en"
+            }
+        ],
+        "_tracked_keywords_comment": "Exported from Ahrefs Rank Tracker project 9694468 on 2026-09-03 before cancelling the subscription. volume/kd/position are a point-in-time snapshot — kd especially is not reproducible from free sources. This is the curated target list; GSC now supplies ongoing position/impression movement."
     },
-
     "slack_channel": "C0BP5BF1UTX",
     "_slack_channel_comment": "#claude-reports in human-speak.slack.com via the shared webhook in common.env — same channel as the other OSS digests."
 }
