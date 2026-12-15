@@ -1,4 +1,4 @@
-import type { Breadcrumb, NavSection, PagerItem } from '@humanspeak/docs-kit'
+import type { Breadcrumb, NavSection } from '@humanspeak/docs-kit'
 import {
     Accessibility,
     BookOpen,
@@ -106,10 +106,3 @@ export const docsSections: NavSection[] = [
         ]
     }
 ]
-
-// Prev/next reading order for PagerV2 on /docs/** — the doc chapters only,
-// so the pager never routes readers out to /examples.
-export const docsPagerItems: PagerItem[] = docsSections
-    .flatMap((section) => section.items)
-    .filter((item) => item.href.startsWith('/docs'))
-    .map((item) => ({ href: item.href, label: `${item.title}.` }))
