@@ -1,14 +1,5 @@
-import { rehypeKeepCase } from '@humanspeak/docs-kit/mdsvex'
-import {
-    demoManifestPlugin,
-    docMirrorsPlugin,
-    exampleMirrorsPlugin,
-    indexNowPlugin,
-    llmsFullPlugin,
-    llmsPlugin,
-    sitemapManifestPlugin,
-    socialCardsPlugin
-} from '@humanspeak/docs-kit/vite'
+import { docsKitRehypePlugins } from '@humanspeak/docs-kit/mdsvex'
+import { docsKitVitePlugins } from '@humanspeak/docs-kit/vite'
 import adapter from '@sveltejs/adapter-cloudflare'
 import { sveltekit } from '@sveltejs/kit/vite'
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte'
@@ -44,76 +35,63 @@ export default defineConfig({
     // They regenerate demo manifests, sitemap data, Markdown mirrors, LLM
     // discovery files, and social cards without separate package.json scripts.
     plugins: [
-        sitemapManifestPlugin({
-            blogDir: false,
-            extraPages: competitors.map((competitor) => ({
-                route: `/compare/${competitor.slug}`,
-                source: 'src/lib/compare-data.ts'
-            }))
-        }),
-        demoManifestPlugin({ split: true }),
-        docMirrorsPlugin({ siteUrl: docsConfig.url }),
-        exampleMirrorsPlugin({
-            siteUrl: docsConfig.url,
-            sourceBaseUrl: docsSourceBaseUrl
-        }),
-        llmsFullPlugin({
-            siteUrl: docsConfig.url,
-            pkgName: docsConfig.npmPackage,
-            prepend: 'llms-positioning.md'
-        }),
-        llmsPlugin({
-            siteUrl: docsConfig.url,
-            pkgName: docsConfig.npmPackage,
-            description: docsConfig.description,
-            prepend: 'llms-positioning.md',
-            comparisons: { ours, competitors }
-        }),
-        socialCardsPlugin({
-            npmPackage: docsConfig.npmPackage,
-            defaultTitle: docsConfig.name,
-            defaultDescription:
-                'A high-performance virtual chat viewport for Svelte 5. Follow-bottom, streaming-stable, history-aware.',
-            defaultFeatures: docsConfig.defaultFeatures,
-            extraPages: [
-                {
-                    ogSlug: 'compare',
-                    ogTitle: 'Compare',
-                    ogTagline: 'Chat-aware virtualization compared with generic list windowing.',
-                    ogFeatures: [
-                        'Chat Behavior',
-                        'Feature Matrices',
-                        'Pros & Cons',
-                        'Honest Verdicts'
-                    ]
-                },
-                ...competitors.map((competitor) => ({
-                    ogSlug: `compare-${competitor.slug}`,
-                    ogTitle: `vs ${competitor.name}`,
-                    ogTagline: competitor.tagline,
-                    ogFeatures: [
-                        'Follow-Bottom',
-                        'Streaming Stability',
-                        'History Anchoring',
-                        'Honest Verdict'
-                    ]
+        ...docsKitVitePlugins({
+            config: docsConfig,
+            comparisons: { ours, competitors },
+            sitemap: {
+                extraPages: competitors.map((competitor) => ({
+                    route: `/compare/${competitor.slug}`,
+                    source: 'src/lib/compare-data.ts'
                 }))
-            ]
-        }),
-        indexNowPlugin({
-            siteUrl: docsConfig.url,
-            key: indexNowKey,
-            productionMode: 'indexnow',
-            // Search-engine pings are best effort; do not block docs deploys
-            // on transient IndexNow auth or availability failures.
-            failOnError: false
+            },
+            exampleMirrors: {
+                sourceBaseUrl: docsSourceBaseUrl
+            },
+            llms: {
+                pkgName: docsConfig.npmPackage,
+                prepend: 'llms-positioning.md'
+            },
+            socialCards: {
+                defaultDescription:
+                    'A high-performance virtual chat viewport for Svelte 5. Follow-bottom, streaming-stable, history-aware.',
+                extraPages: [
+                    {
+                        ogSlug: 'compare',
+                        ogTitle: 'Compare',
+                        ogTagline:
+                            'Chat-aware virtualization compared with generic list windowing.',
+                        ogFeatures: [
+                            'Chat Behavior',
+                            'Feature Matrices',
+                            'Pros & Cons',
+                            'Honest Verdicts'
+                        ]
+                    },
+                    ...competitors.map((competitor) => ({
+                        ogSlug: `compare-${competitor.slug}`,
+                        ogTitle: `vs ${competitor.name}`,
+                        ogTagline: competitor.tagline,
+                        ogFeatures: [
+                            'Follow-Bottom',
+                            'Streaming Stability',
+                            'History Anchoring',
+                            'Honest Verdict'
+                        ]
+                    }))
+                ]
+            },
+            indexNow: {
+                key: indexNowKey,
+                productionMode: 'indexnow',
+                failOnError: false
+            }
         }),
         tailwindcss(),
         sveltekit({
             preprocess: [
                 vitePreprocess(),
                 mdsvex({
-                    rehypePlugins: [rehypeKeepCase],
+                    rehypePlugins: [...docsKitRehypePlugins],
                     extensions: ['.md', '.svx'],
                     highlight: {
                         highlighter: async (code, lang) => {
