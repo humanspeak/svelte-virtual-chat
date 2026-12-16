@@ -89,14 +89,18 @@ export const competitors: Competitor[] = [
         approach: 'Svelte adapter around framework-agnostic virtualizer primitives',
         features: [
             { name: 'Svelte 5 support', us: true, them: true },
-            { name: 'Chat-aware follow-bottom', us: true, them: 'User-land behavior' },
+            { name: 'Chat-aware follow-bottom', us: true, them: 'anchorTo: end + followOnAppend' },
             {
                 name: 'Streaming height correction',
                 us: 'Same-frame chat correction',
-                them: 'Generic resize adjustment'
+                them: 'End anchoring and resize adjustment'
             },
-            { name: 'History prepend anchoring', us: true, them: 'User-land behavior' },
-            { name: 'Message identity', us: 'getMessageId', them: 'Index/key configuration' },
+            {
+                name: 'History prepend anchoring',
+                us: true,
+                them: 'End anchoring with stable getItemKey'
+            },
+            { name: 'Message identity', us: 'getMessageId', them: 'getItemKey' },
             { name: 'Automatic variable-height measurement', us: true, them: true },
             { name: 'Window scrolling', us: false, them: true },
             { name: 'Grid and horizontal virtualization', us: false, them: true },
@@ -114,13 +118,12 @@ export const competitors: Competitor[] = [
         ],
         consUs: [...shared.consUs],
         consThem: [
-            'Chat follow state and scroll-away intent remain application responsibilities',
-            'History loading requires custom anchor and restoration logic',
+            'Configure end anchoring, followOnAppend and stable keys together for a chat timeline',
             'More primitives and integration code for a conventional message timeline',
             'A generic resize correction does not provide a complete streaming-chat contract'
         ],
         verdict:
-            'Choose TanStack Virtual when you need headless control, window scrolling, grids, tables, or a virtualization strategy shared across frameworks. Choose @humanspeak/svelte-virtual-chat when you want a Svelte 5 conversation viewport whose follow-bottom, streaming growth, history prepend, and message identity behavior is already integrated and tested.',
+            'For sticky dates, use TanStack Virtual with a rangeExtractor that keeps the active date header mounted and position it with CSS. Use isAtEnd() and scrollToEnd() for a jump-to-latest button. Choose @humanspeak/svelte-virtual-chat when you want a Svelte 5 conversation viewport whose follow-bottom, streaming growth, history prepend, and message identity behavior is already integrated and tested.',
         keywords: [
             'tanstack virtual svelte chat',
             '@tanstack/svelte-virtual alternative',

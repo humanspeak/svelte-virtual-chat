@@ -1,6 +1,6 @@
 {
-    "last_run": "2026-12-09",
-    "fetched_at": "2026-12-09T06:00:31Z",
+    "last_run": "2026-12-14",
+    "fetched_at": "2026-12-14T06:01:02Z",
     "project": "@humanspeak/svelte-virtual-chat",
     "run_type": "delta",
     "self": {
@@ -8,12 +8,12 @@
         "repo": "humanspeak/svelte-virtual-chat",
         "latest_version": "0.1.23",
         "last_publish": "2026-08-10",
-        "weekly_downloads": 11693,
+        "weekly_downloads": 10235,
         "svelte_peer": "^5.0.0",
         "stars": 13,
         "archived": false,
         "last_release": "2026-08-10",
-        "pushed_at": "2026-10-27",
+        "pushed_at": "2026-12-14",
         "error": null
     },
     "competitors": [
@@ -22,25 +22,25 @@
             "repo": "jonasgeiler/svelte-tiny-virtual-list",
             "latest_version": "4.0.0",
             "last_publish": "2026-08-11",
-            "weekly_downloads": 13720,
+            "weekly_downloads": 14551,
             "svelte_peer": "^5.0.0",
-            "stars": 644,
+            "stars": 643,
             "archived": false,
             "last_release": "2026-08-11",
-            "pushed_at": "2026-12-07",
+            "pushed_at": "2026-12-14",
             "error": null
         },
         {
             "npm": "@tanstack/svelte-virtual",
             "repo": "TanStack/virtual",
-            "latest_version": "3.13.58",
-            "last_publish": "2026-12-03",
-            "weekly_downloads": 265571,
+            "latest_version": "3.13.60",
+            "last_publish": "2026-12-10",
+            "weekly_downloads": 260898,
             "svelte_peer": "^3.48.0 || ^4.0.0 || ^5.0.0",
-            "stars": 7231,
+            "stars": 7241,
             "archived": false,
-            "last_release": "2026-12-03",
-            "pushed_at": "2026-12-07",
+            "last_release": "2026-12-10",
+            "pushed_at": "2026-12-12",
             "error": null
         }
     ],
@@ -50,9 +50,9 @@
             "repo": "sveltejs/svelte-virtual-list",
             "latest_version": "3.0.1",
             "last_publish": "2021-06-22",
-            "weekly_downloads": 1894,
+            "weekly_downloads": 1602,
             "svelte_peer": null,
-            "stars": 771,
+            "stars": 772,
             "archived": false,
             "last_release": null,
             "pushed_at": "2023-03-01",
@@ -64,7 +64,7 @@
             "npm": "virtua",
             "repo": "inokawa/virtua",
             "latest_version": "0.56.0",
-            "weekly_downloads": 1803894,
+            "weekly_downloads": 1848068,
             "svelte_peer": ">=5.0",
             "note": "Surfaced 2026-09-04. Multi-framework virtualizer, Svelte 5 adapter; reverse + bi-directional infinite scroll. 0.54.0 (10-27): #1045 fix jump on removal/reorder + broken layout with shift (prepend mode) - chat-relevant. Promotion decision HUM-46 (noted 10-30). 0.54.1 (11-02): #1046 no rendering of lists outside viewport, #1047 wheel handling, #1048 imperative scroll refactor, #1051 React memory leak (noted 11-04). 0.54.2 (11-04): #1052 WindowMasonry, #1054 scrollToIndex align:nearest fix - not chat-relevant (noted 11-09). 0.55.0 (11-18): #1056 virtualizer can be the browser's scroll anchor (overflow-anchor; prepend-relevant), #1057 Fenwick-tree perf, #1060 window-scroll alignment in bordered ancestors (noted 11-24, HUM-46 note). 0.56.0 (11-25): Solid 2 migration only (#1061), drops Solid v1 - not chat-relevant (noted 11-30)."
         },
@@ -72,7 +72,7 @@
             "npm": "svelte-virtual-scroll-list",
             "repo": "v1ack/svelte-virtual-scroll-list",
             "latest_version": "1.3.0",
-            "weekly_downloads": 14656,
+            "weekly_downloads": 10231,
             "svelte_peer": ">=3.5.0",
             "note": "Surfaced 2026-08-23. Svelte 3-era, unmaintained since 2023. DL 21,698 -> 8,902. Twelfth run; recommendation remains DROP."
         },
@@ -80,7 +80,7 @@
             "npm": "svelte-virtual",
             "repo": "ghostebony/svelte-virtual",
             "latest_version": "0.6.3",
-            "weekly_downloads": 6782,
+            "weekly_downloads": 5024,
             "svelte_peer": "^3.54.0 || ^4.0.0",
             "note": "Surfaced 2026-08-31. No Svelte 5 support, dormant since 2024-02. Re-checked 2026-09-26: still 0.6.3, DL ~3.8k."
         },
@@ -88,7 +88,7 @@
             "npm": "@composable-svelte/chat",
             "repo": "jbelolo/composable-svelte",
             "latest_version": "0.6.0",
-            "weekly_downloads": 52,
+            "weekly_downloads": 34,
             "svelte_peer": "^5.0.0",
             "note": "Surfaced 2026-09-04. LOW SIGNAL - a streaming chat UI kit (our declared non-goal), not a virtualizer. Noted once; not tracking."
         },
@@ -96,14 +96,14 @@
             "npm": "stick-to-bottom-svelte",
             "repo": "polvallverdu/stick-to-bottom-svelte",
             "latest_version": "1.0.4",
-            "weekly_downloads": 2847,
+            "weekly_downloads": 1565,
             "svelte_peer": null,
             "note": "Surfaced 2026-09-26. Svelte 5 port of stackblitz use-stick-to-bottom: follow-bottom only, no virtualization. 8 stars, last publish 2026-06-17. Partial overlap (follow-bottom) - 'good enough for small chats' alternative; candidate for a /compare mention, not tracking."
         }
     ],
     "discovery": {
-        "date": "2026-12-09",
-        "note": "One WebSearch (svelte 5 virtualized chat follow bottom streaming): only our own package + TanStack/getstream/MUI chat docs - no new Svelte entrants. Candidates re-checked via npm; no version changes."
+        "date": "2026-12-14",
+        "note": "One WebSearch (svelte 5 virtual chat stick to bottom streaming): only svelte-stick-to-bottom 0.0.2 (14 DL/wk, low signal, not tracking) and prompt-kit chat containers (UI kit, non-goal). Candidates re-checked via npm; no version changes."
     },
     "open_gaps": [
         {
@@ -129,6 +129,14 @@
             "why": "Return to a conversation without re-measuring the whole backlog.",
             "assessment": "Moderate value, likely cheap.",
             "first_seen": "2026-08-23"
+        },
+        {
+            "id": "scroll-command-settled-signal",
+            "them": "@tanstack/svelte-virtual",
+            "capability": "onSettled callback on scroll commands (virtual-core 3.20.0, #1431)",
+            "why": "Know when scrollToMessage/scrollToBottom landed vs was interrupted: highlight after jump, hide jump-to-newest, a11y announce.",
+            "assessment": "Cheap (Promise<boolean> return, backward compatible). Worth deciding - HUM-315.",
+            "first_seen": "2026-12-14"
         }
     ],
     "closed_gaps": [],
@@ -140,6 +148,13 @@
         "chat UI kit / bubbles / markdown (non-goal)"
     ],
     "notable_competitor_moves": [
+        {
+            "date": "2026-12-10",
+            "them": "@tanstack/svelte-virtual 3.13.59-3.13.60 (virtual-core 3.19.18 + 3.20.0)",
+            "what": "3.20.0 #1431 onSettled on scroll commands (landed/interrupted) + scrollToEnd on empty list follows arriving rows; #1396 reading anchor kept under anchorTo:'end' when paddingStart (load-earlier header) changes; #1437 row resized while out of range compensated when scrolling backward; #1397 clamped corrections at top/short list; 3.19.18 #1425 cache size measured at exactly estimate, #1426 align:auto on oversized items, #1427 lanes from initialMeasurementsCache, #1429 RTL window.",
+            "our_status": "onSettled = NEW GAP (HUM-315). #1396 adds HUM-44 evidence. Rest reliability hardening.",
+            "follow_up": "Thirteenth consecutive chat-adjacent release. Fixture ideas: header snippet changes height during prepend; message grows while off-screen above, then user scrolls up to it."
+        },
         {
             "date": "2026-12-03",
             "them": "@tanstack/svelte-virtual 3.13.56-3.13.58 (virtual-core 3.19.15-3.19.17)",
@@ -202,83 +217,82 @@
             "what": "PR #1300: cancelScroll() stops an in-flight scrollToIndex/scrollToOffset/scrollBy/scrollToEnd so a user gesture can take over. #1276 align:'end' on last item respects scrollPaddingEnd; #1293 no 0-size cache for detached nodes; #1294 scrollToIndex reconciliation waits for pending ResizeObserver measurements.",
             "our_status": "NOT A GAP - follow-bottom already releases on user scroll.",
             "follow_up": "Fourth consecutive chat-scrolling TanStack release. Fixture idea: user scroll interrupting programmatic scrollToBottom mid-stream."
-        },
-        {
-            "date": "2026-09-14",
-            "them": "@tanstack/svelte-virtual 3.13.39 (via @tanstack/virtual-core 3.17.11)",
-            "what": "PR #1248: keep a travelling smooth scrollToIndex alive across a prepend. With anchorTo:'end' the prepend anchor sync wrote scrollTop instantly, cancelling the browser's smooth animation; Chromium drops a smooth request re-issued right after such a cancel. The sync is now skipped while a smooth programmatic scroll is in flight. PR #1284: the debounced scroll-end fallback now reads the current scroll offset so measurement adjustments made since the last browser scroll event are not overwritten by stale state.",
-            "our_status": "NOT A GAP - we already do prepend anchoring and streaming-stable measurement. Direction signal, not capability gap.",
-            "follow_up": "Third consecutive TanStack release in chat-scrolling territory. Consider whether our fixture suite covers a smooth programmatic scroll interrupted by a history prepend."
         }
     ],
-    "download_note": "12-04 -> 12-09: self 6,680->11,693 (+75%, one-week spike - confirm next run); TanStack 213,985->265,571 (+24%); tiny 13,016->13,720 (+5%); svelte-virtual-list 1,886->1,894; virtua ~1.80M.",
+    "download_note": "12-09 -> 12-14: self 11,693->10,235 (-12%, most of the 12-09 spike held); TanStack 265,571->260,898 (-2%); tiny 13,720->14,551 (+6%); svelte-virtual-list 1,894->1,602; virtua ~1.85M.",
     "seo": {
         "export_date": "2026-10-19",
         "trends_latest_date": "2026-10-16",
         "trends_window": {
             "current": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-14",
+                "end": "2026-12-11"
             },
             "previous": {
-                "start": "2026-10-12",
-                "end": "2026-11-08"
+                "start": "2026-10-17",
+                "end": "2026-11-13"
             }
         },
         "site_28d": {
             "current": {
-                "clicks": 7,
-                "impressions": 849,
-                "ctr": 0.82,
-                "position": 25.14
+                "clicks": 12,
+                "impressions": 924,
+                "ctr": 1.3,
+                "position": 23.94
             },
             "previous": {
                 "clicks": 5,
-                "impressions": 320,
-                "ctr": 1.56,
-                "position": 18.43
+                "impressions": 331,
+                "ctr": 1.51,
+                "position": 19.13
             },
             "delta": {
-                "clicks": 2,
-                "impressions": 529,
-                "position_gain": -6.72
+                "clicks": 7,
+                "impressions": 593,
+                "position_gain": -4.82
+            },
+            "generative_ai": {
+                "clicks": [1, 2],
+                "impressions": [23, 29],
+                "share_of_impressions": [0.069, 0.031],
+                "non_ai_ctr": [1.3, 1.12]
             },
             "source": "queryhippo"
         },
         "tracked_keywords_28d": [
             {
                 "keyword": "svelte chatbot",
-                "position": 26.76,
-                "impressions": 164,
-                "position_prev": 37.24,
-                "verdict": "stable (position improved 10.5)"
+                "position": 27.43,
+                "impressions": 175,
+                "position_prev": 34.93,
+                "verdict": "stable (position improved 7.5)"
             },
             {
                 "keyword": "svelte chat",
-                "position": 14.67,
-                "impressions": 21,
-                "position_prev": 8.06,
+                "position": 14.89,
+                "impressions": 19,
+                "position_prev": 8.43,
                 "verdict": "insufficient_volume"
             },
             {
                 "keyword": "svelte chat component",
-                "position": 11.23,
-                "impressions": 13,
-                "position_prev": 10.92,
+                "position": 12.24,
+                "impressions": 17,
+                "position_prev": 11.08,
                 "verdict": "insufficient_volume"
             },
             {
                 "keyword": "svelte chat ui",
-                "position": 12.2,
-                "impressions": 15,
-                "position_prev": 9.59,
-                "verdict": "insufficient_volume"
+                "position": 10.32,
+                "impressions": 22,
+                "position_prev": 9.69,
+                "verdict": "insufficient_volume (1 click)"
             },
             {
                 "keyword": "chat svelte",
-                "position": 11.11,
-                "impressions": 19,
-                "position_prev": 6.15,
+                "position": 15.85,
+                "impressions": 20,
+                "position_prev": 5.96,
                 "verdict": "insufficient_volume"
             },
             {
@@ -290,24 +304,24 @@
             },
             {
                 "keyword": "virtualchat",
-                "position": 4.37,
-                "impressions": 27,
-                "position_prev": 5.42,
-                "verdict": "insufficient_volume"
+                "position": 4.31,
+                "impressions": 35,
+                "position_prev": 5.58,
+                "verdict": "insufficient_volume (first click)"
             },
             {
                 "keyword": "virtualized chat",
                 "position": null,
                 "impressions": 0,
-                "position_prev": 1.0,
-                "verdict": "insufficient_volume (no impressions last 4 weeks)"
+                "position_prev": null,
+                "verdict": "not_observed"
             },
             {
                 "keyword": "virtual chat",
-                "position": 8.49,
-                "impressions": 67,
-                "position_prev": 9.0,
-                "verdict": "stable (not in config; queried ad hoc)"
+                "position": 8.7,
+                "impressions": 82,
+                "position_prev": 6.0,
+                "verdict": "stable (not in config; queried ad hoc; first click)"
             }
         ],
         "striking_distance": [
@@ -340,62 +354,57 @@
         "underperforming_pages": [
             {
                 "page": "https://virtualchat.svelte.page/blog",
-                "impressions": 145,
-                "position": 19.6,
-                "ctr": 0,
-                "note": "high CTR gap persists; visibility_improved, impressions_increased"
-            },
-            {
-                "page": "https://virtualchat.svelte.page/docs/api/svelte-virtual-chat",
-                "impressions": 60,
-                "position": 54.2,
-                "ctr": 0,
-                "note": "high_impressions_low_ctr"
+                "impressions": 156,
+                "position": 18.6,
+                "ctr": 0.64,
+                "note": "first click; visibility_improved (43.6->18.6), impressions_increased"
             },
             {
                 "page": "https://virtualchat.svelte.page/docs/api/props",
-                "impressions": 58,
-                "position": 38.3,
+                "impressions": 62,
+                "position": 35.9,
                 "ctr": 0,
-                "note": "high_impressions_low_ctr"
+                "note": "impressions_increased, 0 clicks"
             },
             {
                 "page": "https://virtualchat.svelte.page/",
-                "impressions": 438,
-                "position": 22.6,
-                "ctr": 1.14,
-                "note": "5 clicks; no longer flagged clicks_declined"
+                "impressions": 472,
+                "position": 20.9,
+                "ctr": 1.69,
+                "note": "8 clicks; impressions_increased"
             }
         ],
         "recommendations_open": [
             "rewrite stale TanStack 'user-land' rows in compare-data.ts - ticket HUM-44",
-            "rewrite title/meta on zero-click ranking pages (/blog + 6 docs/examples pages) - ticket HUM-45",
+            "rewrite title/meta on zero-click ranking pages - ticket HUM-45",
             "promote virtua to competitors + /compare page - ticket HUM-46",
-            "/compare/tanstack-svelte-virtual 0 impressions - ticket HUM-246",
-            "add 'virtual chat' (67 imp/4wk, pos ~8.5) to config seo.tracked_keywords - not ticketed",
-            "investigate branded 'virtualchat' snippet - 28d 27 imp, pos 4.4, 0 clicks",
+            "/compare/tanstack-svelte-virtual 0 impressions - ticket HUM-246 (internal-links marker d5ef3163, ready 2027-01-11)",
+            "decide scroll-command settled signal - ticket HUM-315",
+            "add 'virtual chat' (82 imp/4wk, pos ~8.7) to config seo.tracked_keywords - not ticketed",
             "drop svelte-virtual-scroll-list + svelte-virtual from candidate list",
-            "rebase seo-geo-2 onto main (6 ahead / 11 behind origin/main as of 2026-12-09)",
-            "/llms-full.txt earns 42 impressions, not in sitemap - minor, not ticketed",
-            "/docs/api/imperative 0 impressions in 28d (newly) - minor, not ticketed"
+            "rebase seo-geo-2 onto main (6 ahead / 12 behind origin/main as of 2026-12-14)",
+            "/llms-full.txt earns 53 impressions, not in sitemap - minor, not ticketed",
+            "/docs/api/imperative 0 impressions in 28d - minor, not ticketed"
         ],
         "recommendations_closed_this_run": [
-            "homepage clicks_declined (part of HUM-45 rationale) - no longer flagged; 5 clicks/438 imp in 11-09..12-06"
+            "/compare/svelte-tiny-virtual-list no longer in without_impressions (half of HUM-246 done-when)",
+            "investigate branded 'virtualchat' snippet - first click at pos 4.3; dropped as a standing recommendation"
         ],
-        "note": "QH data to 12-06. Site clicks 5->7, imp 320->849, pos 18.4->25.1 (insufficient_volume). Homepage no longer clicks_declined. /blog visibility_improved but 0 clicks; 6 docs/examples pages high_impressions_low_ctr (HUM-45). tanstack compare page + /docs/api/imperative 0 imp (HUM-246).",
+        "note": "QH data to 12-11. Site clicks 5->12, imp 331->924, pos 19.1->23.9 (insufficient_volume). /blog first click, pos 43.6->18.6. tiny compare page now has impressions; tanstack compare page + /docs/api/imperative still 0. page-one 365d: insufficient_data (history from 2026-04-14).",
         "queryhippo": {
             "property_id": "a7fee440-99a8-46ee-889b-87d9c1708265",
-            "evidence_id": "761e8d70-bf7c-446b-9dd4-eb25d1975562",
+            "evidence_id": "19171a32-f8ec-4354-8bdc-2ae79fbd47ef",
             "opportunities_evidence": {
-                "page": "f06a0f8a-1453-405d-9ee1-3983a6bddc2d"
+                "page": "5cdd5d96-a1ce-4774-a558-97e24c532ab9",
+                "query": "62dd96c7-02a3-4e72-93bd-09535b698822"
             },
             "windows": {
-                "current": "2026-11-09..2026-12-06",
-                "baseline": "2026-10-12..2026-11-08"
+                "current": "2026-11-14..2026-12-11",
+                "baseline": "2026-10-17..2026-11-13"
             },
-            "clicks": [5, 7],
-            "impressions": [320, 849],
-            "position": [18.43, 25.14],
+            "clicks": [5, 12],
+            "impressions": [331, 924],
+            "position": [19.13, 23.94],
             "status": "ok_with_warnings (low_volume, insufficient_volume)",
             "sitemap": {
                 "urls": 19,
@@ -405,17 +414,18 @@
                     "/docs/api/imperative"
                 ],
                 "not_in_sitemap": ["/llms-full.txt"],
-                "sitemap_day": "2026-12-05",
+                "sitemap_day": "2026-12-12",
                 "outcome": "ok"
             },
-            "tracked_evidence": "ed781cb8-cf7d-4b45-b553-d35b36fe0feb",
-            "data_as_of": "2026-12-06",
-            "change_markers": 0,
-            "page_one_evidence": "2e17392b-d271-4e1f-babb-4196851b037f"
+            "tracked_evidence": "1f5dbdde-2e6b-4346-80f3-8c7aeb98ffb9",
+            "data_as_of": "2026-12-11",
+            "change_markers": 1,
+            "page_one_evidence": "9a33bee3-83b6-46a9-8ffd-9867280c0ee4",
+            "brand_eligibility": "not_eligible"
         }
     },
     "repo_triage": {
-        "since": "2026-12-04",
+        "since": "2026-12-09",
         "new_external_prs": 0,
         "new_external_issues": 0,
         "awaiting_your_reply": 0,
@@ -426,29 +436,29 @@
         "errors": []
     },
     "compare_validation": {
-        "_note": "Validated docs/src/lib/compare-data.ts (origin/main b0f6ae8, file last changed adbcd48) on 2026-12-09. Tier 1 CLEAN. Tier 2 skipped (no version changes). Stale TanStack rows outstanding (19th run, HUM-44). No page covers virtua (HUM-46).",
+        "_note": "Validated docs/src/lib/compare-data.ts (origin/main 8892550, file last changed 8892550 - exampleLinks only) on 2026-12-14. Tier 1 CLEAN. Tier 2 run for TanStack 3.13.60: no newly false claim; #1396 deepens stale user-land rows (20th run, HUM-44). No page covers virtua (HUM-46).",
         "svelte-tiny-virtual-list": {
             "validated_against_version": "4.0.0",
-            "validated_on": "2026-12-09",
+            "validated_on": "2026-12-14",
             "manual": false,
             "result": "clean - no version change; Svelte 5 them:true matches peer ^5.0.0"
         },
         "@tanstack/svelte-virtual": {
-            "validated_against_version": "3.13.58",
-            "validated_on": "2026-12-09",
+            "validated_against_version": "3.13.60",
+            "validated_on": "2026-12-14",
             "manual": false,
-            "result": "No version change (3.13.58). STALE CLAIMS OUTSTANDING (19th run, HUM-44)."
+            "result": "Tier 2 on 3.13.60: no new false claim; STALE user-land rows outstanding (20th run, HUM-44); onSettled not claimed either way."
         }
     },
     "delivery": {
         "channel": "C0BP5BF1UTX",
         "method": "webhook",
         "status": "posted",
-        "report": ".competitive-intel/reports/2026-12-09.md"
+        "report": ".competitive-intel/reports/2026-12-14.md"
     },
     "tickets": {
-        "last_checked": "2026-12-09",
-        "note": "No new tickets, closures, resolutions or notes (no new evidence). No QueryHippo change markers.",
+        "last_checked": "2026-12-14",
+        "note": "New HUM-315. Notes on HUM-44 (TanStack #1396) and HUM-246 (marker). No closures/resolutions.",
         "known": {
             "vs-tanstack-stale-user-land-claims": {
                 "identifier": "HUM-44",
@@ -464,6 +474,15 @@
             },
             "seo-compare-pages-zero-impressions": {
                 "identifier": "HUM-246",
+                "status": "todo",
+                "change": {
+                    "id": "d5ef3163-38cf-4431-a941-78e7f5de0147",
+                    "ready_on": "2027-01-11",
+                    "verdict": null
+                }
+            },
+            "gap-scroll-command-settled-signal": {
+                "identifier": "HUM-315",
                 "status": "todo"
             }
         }
