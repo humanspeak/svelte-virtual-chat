@@ -59,9 +59,13 @@
         n: string
         ac?: boolean
     }
+    let demoMessages: DemoMessage[] = $state([])
+    let demoNextId = $state(1)
+    let demoDebug: SvelteVirtualChatDebugInfo | null = $state(null)
+    const renderedRows = $derived.by(() => demoDebug?.renderedCount ?? '—')
     const stats: StatItem[] = $derived([
-        { k: 'dom nodes', v: '~20', n: 'at 10,000 messages', ac: true },
-        { k: 'messages', v: '10k+', n: 'still smooth' },
+        { k: 'rendered', v: String(renderedRows), n: 'demo messages', ac: true },
+        { k: 'messages', v: String(demoMessages.length), n: 'demo total' },
         {
             k: 'tarball',
             v: TARBALL_KIB !== null ? String(TARBALL_KIB) : '—',
@@ -91,7 +95,7 @@
         },
         {
             title: 'Virtualized',
-            body: 'Only visible messages exist in the DOM. 10,000 messages renders ~20 DOM nodes.'
+            body: 'The viewport and a small buffer determine how many messages render.'
         },
         {
             title: 'Anchored History',
@@ -117,7 +121,7 @@
     const conversation: { question: string; answer: string }[] = [
         {
             question: 'How does virtual scrolling work in a chat UI?',
-            answer: 'Virtual scrolling renders only the messages visible in your viewport. Instead of creating DOM nodes for every message, the component calculates which are visible and renders only those — plus a small buffer for smooth scrolling. 10,000 messages? Still ~20 DOM nodes.'
+            answer: 'Virtual scrolling renders only the messages visible in your viewport. Instead of creating DOM nodes for every message, the component calculates which are visible and renders only those — plus a small buffer for smooth scrolling.'
         },
         {
             question: 'What happens when a message streams in token by token?',
@@ -133,13 +137,10 @@
         },
         {
             question: 'How do I know virtualization is actually working?',
-            answer: 'Use the onDebugInfo callback — it fires on every scroll and render update with live stats: totalMessages, renderedCount (DOM nodes), measuredCount, visible range, scroll position, and isFollowingBottom. You can see the proof right here in this demo toolbar.'
+            answer: 'Use the onDebugInfo callback — it fires on every scroll and render update with live stats: totalMessages, renderedCount (message rows), measuredCount, visible range, scroll position, and isFollowingBottom. You can see the proof right here in this demo toolbar.'
         }
     ]
 
-    let demoMessages: DemoMessage[] = $state([])
-    let demoNextId = $state(1)
-    let demoDebug: SvelteVirtualChatDebugInfo | null = $state(null)
     let isStreaming = $state(false)
     let demoRunning = $state(false)
     let streamSessionId = $state(0)
@@ -365,7 +366,10 @@
                 <div><span class="k">deps</span> · <span class="v">{dependencyCount}</span></div>
                 <div><span class="k">licence</span> · <span class="v">MIT</span></div>
                 <hr />
-                <div><span class="k">dom nodes</span> · <span class="v">~20</span></div>
+                <div>
+                    <span class="k">rendered rows</span> ·
+                    <span class="v">{renderedRows}</span>
+                </div>
                 <div>
                     <span class="k">streaming</span> ·
                     <span class="v accent">in-frame correction</span>
@@ -455,11 +459,9 @@
                         <span class="v">live-chat.svelte</span></span
                     >
                     <span>
-                        <span class="lbl">dom</span>
+                        <span class="lbl">rows</span>
                         <span class="v"
-                            >{demoDebug ? demoDebug.renderedCount : '—'}/{demoDebug
-                                ? demoDebug.totalMessages
-                                : 0}</span
+                            >{renderedRows}/{demoDebug ? demoDebug.totalMessages : 0}</span
                         >
                     </span>
                     <span>
@@ -495,7 +497,7 @@
                 </div>
                 <div class="footer">
                     <div>
-                        dom · <span class="v">{demoDebug ? demoDebug.renderedCount : '—'}</span>
+                        rows · <span class="v">{renderedRows}</span>
                     </div>
                     <div>
                         total · <span class="v">{demoDebug ? demoDebug.totalMessages : 0}</span>
@@ -558,7 +560,7 @@
                         <span class="v">{playMessages.length}</span>
                     </span>
                     <span>
-                        <span class="lbl">dom</span>
+                        <span class="lbl">rows</span>
                         <span class="v"
                             >{playDebug ? playDebug.renderedCount : '—'}/{playDebug
                                 ? playDebug.totalMessages
@@ -619,7 +621,7 @@
                             >
                         </div>
                         <div class="stat">
-                            <span class="sk">in dom</span>
+                            <span class="sk">rendered</span>
                             <span class="sv accent"
                                 >{playDebug ? playDebug.renderedCount : '—'}</span
                             >
@@ -672,7 +674,7 @@
                             full props and imperative API, and doc URLs. Drop into any agent for
                             ground-truth lookup.
                         </p>
-                        <div class="ai-cell-foot">~5 kB · open ↗</div>
+                        <div class="ai-cell-foot">Open documentation index ↗</div>
                     </a>
                     <a class="ai-cell" href="/llms-full.txt" target="_blank" rel="noopener">
                         <div class="ai-cell-k">02 · full</div>
@@ -682,7 +684,7 @@
                             internals, streaming and history-prepend semantics — with code.
                             Optimised for LLM context windows.
                         </p>
-                        <div class="ai-cell-foot">~29 kB · open ↗</div>
+                        <div class="ai-cell-foot">Open full documentation ↗</div>
                     </a>
                     <a
                         class="ai-cell"
@@ -697,7 +699,7 @@
                             LLM-streaming, history, scroll, and accessibility guides. The citation
                             surface LLMs prefer.
                         </p>
-                        <div class="ai-cell-foot">13 docs · open ↗</div>
+                        <div class="ai-cell-foot">Open Markdown mirror ↗</div>
                     </a>
                 </div>
                 <div class="ai-prompt">
