@@ -59,7 +59,10 @@
     const scrollProgressPreserver = new ChatScrollProgressPreserver()
     const tailSwapCarry = new ChatTailSwapCarry()
     const scrollIntent = new ChatScrollIntent({
-        onIntentStart: () => layoutPreservation.end(),
+        onIntentStart: () => {
+            layoutPreservation.end()
+            cancelDeferredFollowSnap()
+        },
         onIntentEnd: () => {
             if (isFollowingBottom) {
                 // The gesture is over and follow survived it (displacement
@@ -68,6 +71,22 @@
                 // scroll ratio against growing content, ballooning the gap
                 // and blocking every snap (#40) — then catch back up.
                 scrollProgressPreserver.reset()
+                // Slow discrete upward wheel ticks (one every ~250ms) each end
+                // their intent before the next tick arrives. Snapping back
+                // right away returns the viewport to the bottom and wipes the
+                // accumulated upward travel, so such ticks never add up past
+                // the threshold and the viewport stays pinned (#68). Hold the
+                // snap for a short window instead: a following tick continues
+                // from where the previous one left off, while a lone nudge is
+                // still pulled back once the window passes.
+                if (
+                    upwardTravelPx > 0 &&
+                    upwardTravelPx <= followBottomThresholdPx &&
+                    performance.now() - lastUpwardUserScrollAt <= SLOW_SCROLL_ACCUMULATION_WINDOW_MS
+                ) {
+                    scheduleDeferredFollowSnap()
+                    return
+                }
                 scheduleSnapToBottom()
             }
         }
@@ -92,6 +111,27 @@
     // which content growth can inflate on its own. Transition rule lives in
     // `accumulateUpwardTravel` (chatScrollPolicy).
     let upwardTravelPx = 0
+    // Slow-tick accumulation (#68): when the user scrolls up in small,
+    // separated wheel ticks, the snap-back at the end of each intent is
+    // postponed for this long so consecutive ticks can accumulate.
+    const SLOW_SCROLL_ACCUMULATION_WINDOW_MS = 600
+    let lastUpwardUserScrollAt = Number.NEGATIVE_INFINITY
+    let deferredFollowSnapTimer: ReturnType<typeof setTimeout> | null = null
+    const cancelDeferredFollowSnap = () => {
+        if (deferredFollowSnapTimer !== null) {
+            clearTimeout(deferredFollowSnapTimer)
+            deferredFollowSnapTimer = null
+        }
+    }
+    const scheduleDeferredFollowSnap = () => {
+        cancelDeferredFollowSnap()
+        deferredFollowSnapTimer = setTimeout(() => {
+            deferredFollowSnapTimer = null
+            if (!isFollowingBottom || !viewportEl || scrollIntent.isActive) return
+            scrollProgressPreserver.reset()
+            scheduleSnapToBottom()
+        }, SLOW_SCROLL_ACCUMULATION_WINDOW_MS)
+    }
     let previousMessageCount = -1
     let lastMessageCountDecreaseAt = Number.NEGATIVE_INFINITY
     let nextMessageIdentityToken = 1
@@ -820,6 +860,9 @@
                 settledGeometry.scrollTop >= getMaxScroll(settledGeometry) - 1
         }
         const atBottom = isAtViewportBottom(settledGeometry)
+        if (scrollIntent.isActive && scrollTop < previousScrollTop) {
+            lastUpwardUserScrollAt = now
+        }
         upwardTravelPx = accumulateUpwardTravel({
             ...attribution,
             previousScrollTop,
@@ -1174,6 +1217,8 @@
             finishSmoothScroll()
             clearTailRemovalReserve()
             scrollIntent.destroy()
+            // destroy() ends an active intent, which may schedule a deferred snap.
+            cancelDeferredFollowSnap()
             layoutPreservation.destroy()
             stopScrollMutationObserver()
             messageResizeObserver?.disconnect()
